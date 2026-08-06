@@ -1,0 +1,81 @@
+﻿# Build Output (all projects)
+**/[Bb]in/
+**/[Oo]bj/
+**/[Dd]ebug/
+**/[Rr]elease/
+**/artifacts/
+publish/
+
+# Migrations
+**/Data/Migrations/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.cache
+*.VC.db
+*.opendb
+*.pdb
+
+# Rider / ReSharper
+.idea/
+*.sln.iml
+_ReSharper*/
+*.DotSettings.user
+
+# VS Code
+.vscode/
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Logs
+*.log
+logs/
+Logs/
+
+# Test Results
+TestResults/
+**/TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# ASP.NET User Secrets / Local Config
+**/appsettings.Development.local.json
+**/appsettings.Local.json
+.env
+.env.*
+!.env.example
+
+# Local Databases
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+
+# OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Azure / IIS Express
+ServiceDependencies/
+ServiceDependencies.Local.json
+iisexpress/
+
+# Generated Files
+Generated/

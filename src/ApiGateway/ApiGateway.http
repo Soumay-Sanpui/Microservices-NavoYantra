@@ -1,0 +1,28 @@
+@ApiGateway_HostAddress = http://localhost:5283
+@Access_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlMDdjNGJlMi05YTFhLTQzMmYtOWUwZS05ZTQ5MGJjYWJiYzMiLCJlbWFpbCI6InNhbnB1aS5zb3VtYXlAZXhhbXBsZS5jb20iLCJqdGkiOiI1MDhkZTVlNS02YmI0LTQzZWUtOTY5Ni0wZGJlNGM2ZmM2YzIiLCJleHAiOjE3ODU5MTExMzMsImlzcyI6Ik1pY3JvTnkiLCJhdWQiOiJOYXZvWWFudHJhQ2xpZW50In0.UqM0y04Phb3RNdONdwqGVct6efCsTTeUfgHD6Y7XhX4
+@Refresh_Token = cJKbXwxdPc+gXwt3g0SQ+3HWflpeevvt0PJEuIeBFUSJ/j+ukzmU9D8cx3hIixTKR8uXdeRaorxuP74xjxiC9A==
+@User_Email = sanpui.soumay@example.com
+@User_Pass = Sanpui.Soumay@1
+
+
+### Login
+# @no-log
+# @name Login
+POST {{ApiGateway_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "Email": "{{User_Email}}",
+  "Password": "{{User_Pass}}"
+}
+
+
+### Logout
+# @no-log
+# @name Logout
+POST {{ApiGateway_HostAddress}}/auth/logout
+Content-Type: application/json
+
+{
+  "RefreshToken": "{{Refresh_Token}}"
+}
