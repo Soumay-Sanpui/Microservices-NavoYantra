@@ -1,0 +1,50 @@
+@AuthService_HostAddress = http://localhost:5228
+@Access_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlMDdjNGJlMi05YTFhLTQzMmYtOWUwZS05ZTQ5MGJjYWJiYzMiLCJlbWFpbCI6InNhbnB1aS5zb3VtYXlAZXhhbXBsZS5jb20iLCJqdGkiOiI1MDhkZTVlNS02YmI0LTQzZWUtOTY5Ni0wZGJlNGM2ZmM2YzIiLCJleHAiOjE3ODU5MTExMzMsImlzcyI6Ik1pY3JvTnkiLCJhdWQiOiJOYXZvWWFudHJhQ2xpZW50In0.UqM0y04Phb3RNdONdwqGVct6efCsTTeUfgHD6Y7XhX4
+@Refresh_Token = cJKbXwxdPc+gXwt3g0SQ+3HWflpeevvt0PJEuIeBFUSJ/j+ukzmU9D8cx3hIixTKR8uXdeRaorxuP74xjxiC9A==
+@User_Email = sanpui.soumay@example.com
+@User_Pass = Sanpui.Soumay@1
+
+### Register
+# @no-log
+# @name Register
+POST {{AuthService_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "Fullname": "Soumay Sanpui",
+  "Email": "{{User_Email}}",
+  "Password": "{{User_Pass}}",
+  "ConfirmPassword": "{{User_Pass}}"
+}
+
+### Login
+# @no-log
+# @name Login
+POST {{AuthService_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "Email": "{{User_Email}}",
+  "Password": "{{User_Pass}}"
+}
+
+### Logout
+# @no-log
+# @name Logout
+POST {{AuthService_HostAddress}}/api/auth/logout
+Content-Type: application/json
+Authorization: Bearer {{Access_Token}}
+
+{
+  "RefreshToken": "{{Refresh_Token}}"
+}
+
+### Refresh
+# @no-log
+# @name Refresh
+POST {{AuthService_HostAddress}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "RefreshToken": "{{Refresh_Token}}"
+}
