@@ -26,3 +26,9 @@ Content-Type: application/json
 {
   "RefreshToken": "{{Refresh_Token}}"
 }
+
+### All Blogs
+# @no-log
+# @name All Blogs
+GET {{ApiGateway_HostAddress}}/blog
+Content-Type: application/json

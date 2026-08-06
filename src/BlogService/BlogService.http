@@ -1,0 +1,25 @@
+@BlogService_HostAddress = http://localhost:5199
+@Blog_Id = b33cc70f-0e09-4f0a-eca2-08def3870a8b 
+
+### Create Blog
+# @no-log
+# @name Create Blog 
+POST {{BlogService_HostAddress}}/api/Blog
+Content-Type: application/json
+
+{
+  "Title": "First Blog",
+  "Content": "This is the content of the first blog post."
+}
+
+### All Blogs
+# @no-log
+# @name All Blogs
+GET {{BlogService_HostAddress}}/api/blog
+Content-Type: application/json
+
+### Get Blog
+# @no-log
+# @name Get Blog
+GET {{BlogService_HostAddress}}/api/Blog/{{Blog_Id}}
+Content-Type: application/json
