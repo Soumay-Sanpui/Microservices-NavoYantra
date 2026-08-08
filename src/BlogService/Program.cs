@@ -1,6 +1,7 @@
 using System.Text;
 using BlogService.Data;
 using BlogService.Interfaces;
+using BlogService.Messaging.Extensions;
 using BlogService.Options;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,9 @@ builder.Services.AddOpenApi();
 
 builder.Services.Configure<JwtOptions>(
     builder.Configuration.GetSection("Jwt"));
+
+builder.Services.Configure<RabbitMqOptions>(
+    builder.Configuration.GetSection(RabbitMqOptions.SectionName));
 
 var jwt = builder.Configuration.GetSection("Jwt").Get<JwtOptions>();
 
@@ -28,7 +32,7 @@ builder.Services
 
             ValidIssuer = jwt!.Issuer,
             ValidAudience = jwt.Audience,
-            
+
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(jwt.SecretKey))
         };
@@ -42,6 +46,7 @@ builder.Services.AddDbContext<BlogDbContext>(options =>
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<IBlogService, BlogService.Services.BlogService>();
+builder.Services.AddMessaging();
 
 var app = builder.Build();
 
