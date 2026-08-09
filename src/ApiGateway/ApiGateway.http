@@ -1,6 +1,7 @@
 @ApiGateway_HostAddress = http://localhost:5283
-@Access_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlMDdjNGJlMi05YTFhLTQzMmYtOWUwZS05ZTQ5MGJjYWJiYzMiLCJlbWFpbCI6InNhbnB1aS5zb3VtYXlAZXhhbXBsZS5jb20iLCJqdGkiOiI1MDhkZTVlNS02YmI0LTQzZWUtOTY5Ni0wZGJlNGM2ZmM2YzIiLCJleHAiOjE3ODU5MTExMzMsImlzcyI6Ik1pY3JvTnkiLCJhdWQiOiJOYXZvWWFudHJhQ2xpZW50In0.UqM0y04Phb3RNdONdwqGVct6efCsTTeUfgHD6Y7XhX4
-@Refresh_Token = cJKbXwxdPc+gXwt3g0SQ+3HWflpeevvt0PJEuIeBFUSJ/j+ukzmU9D8cx3hIixTKR8uXdeRaorxuP74xjxiC9A==
+@Access_Token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlMDdjNGJlMi05YTFhLTQzMmYtOWUwZS05ZTQ5MGJjYWJiYzMiLCJlbWFpbCI6InNhbnB1aS5zb3VtYXlAZXhhbXBsZS5jb20iLCJqdGkiOiIxZDUyMjEzNi1hOWYwLTQ2OGEtOTBjZS1hZWExMzlkMmQ3MDEiLCJleHAiOjE3ODYwNzQ4MTQsImlzcyI6Ik1pY3JvTnkiLCJhdWQiOiJOYXZvWWFudHJhQ2xpZW50In0.6ywHiwG1Sdi3n2JrM3DFOF3RcA8T9M4B_zPSm3X9jXs
+
+@Refresh_Token = 4ZWyweXsrj6hcgS7zc2DswD0Pa8i9zfKl3NHg68phtSj1Llubqu+7fm1f2IGcIDsBWaxyJizQdy4dCctdiA5Tg==
 @User_Email = sanpui.soumay@example.com
 @User_Pass = Sanpui.Soumay@1
 
@@ -32,3 +33,4 @@ Content-Type: application/json
 # @name All Blogs
 GET {{ApiGateway_HostAddress}}/blog
 Content-Type: application/json
+Authorization: Bearer {{Access_Token}}
