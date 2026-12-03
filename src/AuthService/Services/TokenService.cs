@@ -22,18 +22,15 @@ public class TokenService : ITokenService
 
     public string GenerateAccessToken(ApplicationUserEntity user)
     {
-        // creating claims.
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, user.Id),
-            new(JwtRegisteredClaimNames.Email, user.Email!),
-            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+            new(JwtRegisteredClaimNames.Email, user.Email ?? string.Empty),
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new("name", user.FullName)
         };
-        // converting the secret key to bytes so cryptographic algo can run over it.
-        // using symmetric security key because encoding and verification is done using the same key.
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.SecretKey));
 
-        // signing the credentials with the desired algo.
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.SecretKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
         var token = new JwtSecurityToken(
@@ -43,7 +40,6 @@ public class TokenService : ITokenService
             expires: DateTime.UtcNow.AddMinutes(_jwt.AccessTokenExpirationMinutes),
             signingCredentials: credentials);
 
-        // converting c# object format to readable string format.
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 
@@ -51,7 +47,7 @@ public class TokenService : ITokenService
     {
         return new RefreshToken
         {
-            Token = Convert.ToBase64String(RandomNumberGenerator.GetBytes((64))),
+            Token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64)),
             CreatedAt = DateTime.UtcNow,
             ExpiresAt = DateTime.UtcNow.AddDays(_jwt.RefreshTokenExpirationDays)
         };

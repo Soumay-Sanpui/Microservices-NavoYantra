@@ -9,6 +9,6 @@ public class RefreshToken
     public bool IsRevoked { get; set; }
     public DateTime? RevokedAt { get; set; }
     public string? ReplacedByToken { get; set; } = string.Empty;
-    public string UserId { get; set; } = string.Empty; // real column in db upto here.
-    public ApplicationUserEntity User { get; set; } = null!; // only for c# navigation no real column in db.
+    public string UserId { get; set; } = string.Empty;
+    public ApplicationUserEntity User { get; set; } = null!;
 }

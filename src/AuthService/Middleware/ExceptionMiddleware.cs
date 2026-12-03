@@ -12,7 +12,6 @@ public class ExceptionMiddleware
         _next = next;
     }
 
-    // middleware pattern of c# Invoke is special method name.
     public async Task Invoke(HttpContext context)
     {
         try

@@ -8,4 +8,9 @@
         <Project Path="src/BlogService/BlogService.csproj" />
         <Project Path="src/Shared/Shared.csproj" />
     </Folder>
+    <Folder Name="/tests/">
+        <Project Path="tests/AuthService.Tests/AuthService.Tests.csproj" />
+        <Project Path="tests/BlogService.Tests/BlogService.Tests.csproj" />
+        <Project Path="tests/Shared.Tests/Shared.Tests.csproj" />
+    </Folder>
 </Solution>

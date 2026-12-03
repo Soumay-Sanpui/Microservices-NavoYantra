@@ -98,7 +98,6 @@ public class AuthServiceM : IAuthService
 
         newRefreshToken.UserId = user.Id;
 
-        // rotating refresh token.
         oldRefreshToken.IsRevoked = true;
         oldRefreshToken.RevokedAt = DateTime.UtcNow;
         oldRefreshToken.ReplacedByToken = newRefreshToken.Token;
@@ -124,12 +123,6 @@ public class AuthServiceM : IAuthService
             throw new UnauthorizedException("Invalid refresh Token.");
         if (refreshToken.IsRevoked)
             throw new UnauthorizedException("Refresh token already revoked.");
-
-        /*
-         // This can also be used to reduce information leakage.
-         if(refreshToken == null || refreshToken.IsRevoked)
-            return;
-        */
 
         refreshToken.IsRevoked = true;
         refreshToken.RevokedAt = DateTime.UtcNow;
